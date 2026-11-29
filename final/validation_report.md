@@ -56,7 +56,11 @@ Across all 349 woredas and 4 depths, raw exported `nitrogen_*_gkg` is **~10× to
 | 30–60 cm | 14.095 | 12.290 | 1.062 (0.780–1.556) | 1.229 | 10.625 (10.954) |
 
 **Conclusion & Action Taken:**  
-Either the GEE v3.0 script divided `projects/soilgrids-isric/nitrogen_mean` by `10` instead of `100`, or the GEE asset stores values scaled by `1000` (`mg/kg` equivalent) relative to `g/kg`. In `final/soil_topography_woreda_static.csv`, **raw `nitrogen_*_gkg` columns are preserved untouched**, and clearly labelled `nitrogen_*_gkg_corrected` columns (`raw / 10`) are added alongside them. If rerunning the GEE export, verify the exact divisor in the GEE script (use `/ 1000` if the script currently uses `/ 100`, or `/ 100` if it accidentally used `/ 10`).
+The `projects/soilgrids-isric/nitrogen_mean` asset stores values about 10× higher than the catalog documentation states. The raw median at 1 km over Oromia is 2863 for 0–5 cm, which gives 2.86 g/kg when divided by 1000. This was confirmed on 2026-11-29.
+
+In `final/soil_topography_woreda_static.csv`, **raw `nitrogen_*_gkg` columns are preserved untouched**, and corrected `nitrogen_*_gkg_corrected` columns (`raw / 10`, equivalent to `/ 1000` from the raw GEE asset) are added alongside them. **Keep using `nitrogen_*_gkg_corrected`; never use the raw `nitrogen_*_gkg` columns.**
+
+> **Caution on other SoilGrids layers:** Confirming `nitrogen_mean` only proves nitrogen is off by 10×. Other layers look plausible (`phh2o` 5.3–8.1 in topsoil, `clay + sand + silt` ~100%, `bdod` 1.0–1.4 kg/dm³, `soc` 17–66 g/kg which yields consistent C:N ratios with corrected nitrogen), but plausibility is not raw-raster proof; raw-asset spot checks on `soc_mean` and `cec_mean` can be run if full certainty is needed.
 
 ---
 
@@ -72,7 +76,7 @@ Either the GEE v3.0 script divided `projects/soilgrids-isric/nitrogen_mean` by `
 ## 5. Plausibility & Reliability Checks
 
 ### Range & Consistency Checks (349 woredas)
-- **Missing cells:** `0` across all 63 columns in `soil_topography_woreda_static.csv`.
+- **Missing cells:** `0` across all 65 columns in `soil_topography_woreda_static.csv`.
 - **Elevation (`elevation_mean`, `elevation_crop_mean`):** `919.85–3295.36 m` (all within `300–4400 m`).
 - **Slope (`slope_mean`, `slope_crop_mean`):** `0.63–19.60°` (all-pixel), `0.48–13.55°` (cropland-weighted).
 - **Aspect (`aspect_mean`, `aspect_crop_mean`):** `0.13–359.74°` (all within `0–360°`).
@@ -86,6 +90,10 @@ Either the GEE v3.0 script divided `projects/soilgrids-isric/nitrogen_mean` by `
 - **SOC depth trend:** Strictly decreasing with depth for `349/349` woredas (`0–5 > 5–15`), `346/349` (`5–15 > 15–30`), and `349/349` (`15–30 > 30–60`). The 3 exceptions (`ET041014` Midhaga Tola, `ET042106` Dawe Ketchen, `ET042104` Rayitu) have slightly higher 15–30 cm SOC than 5–15 cm SOC.
 
 ### Reliability Flags: Very Low Cropland & Small Urban Woredas
+Instead of dropping rows, two boolean flags are included in `final/soil_topography_woreda_static.csv` (and `soil_topography_isda_woreda_static.csv`) so downstream models can test sensitivity to excluding them:
+- `low_crop_flag` (`True` when `cropland_fraction < 0.05`, 26 woredas)
+- `small_area_flag` (`True` when `area_km2 < 15`, 11 woredas)
+
 - **13 woredas with `cropland_fraction < 0.01`** (extreme caution — cropland-weighted soil/topo averages come from <1% of woreda area, mostly pastoral Borena / East Borena / East Bale / East Hararge):
   - `ET041219` Dilo (`0.000009`), `ET041290` Guchi (`0.000178`), `ET042208` Wachile (`0.000752`), `ET041098` Kumbi (`0.001410`), `ET041210` Moyale (OR) (`0.001732`), `ET041295` Elwaya (`0.002540`), `ET042209` Dhas (`0.003350`), `ET042207` Arero (`0.003830`), `ET041212` Teltale (`0.006968`), `ET041291` Dubluk (`0.007659`), `ET041216` Miyo (`0.007825`), `ET042206` Gumi Idalo (`0.007954`), `ET042104` Rayitu (`0.008468`).
 - **26 woredas with `cropland_fraction < 0.05`** (includes the 13 above plus 13 additional woredas: Meyu Muleke, Sale Nono, Gura Damole, Lege Hida, Dire, Anfilo, Gomole, Seweyna, Birbirsa Kojowa, Nenesebo, Kokosa, Kercha, Dugda Dawa).

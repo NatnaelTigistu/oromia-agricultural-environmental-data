@@ -71,7 +71,9 @@ def build_data_dictionary(merged_cols: list[str], isda_cols: list[str]) -> pd.Da
         "adm2_pcode": ("Boundary file (eth_admin3)", "text", "n/a", "none", "Admin 2 (zone) P-code", "Administrative parent zone code"),
         "adm1_name": ("Boundary file (eth_admin3)", "text", "n/a", "none", "Admin 1 (region) name", "Filtered to Oromia"),
         "adm1_pcode": ("Boundary file (eth_admin3)", "text", "n/a", "none", "Admin 1 (region) P-code", "ET04 for Oromia"),
-        "area_km2": ("Boundary file (eth_admin3)", "km2", "n/a", "none", "Polygon area in km2", "Use to identify small urban/town woredas (<15 km2) where 250 m soil pixels are coarse"),
+        "area_km2": ("Boundary file (eth_admin3)", "km2", "n/a", "none", "Polygon area in km2", "Use with small_area_flag to identify small urban/town woredas (<15 km2) where 250 m soil pixels are coarse"),
+        "low_crop_flag": ("Derived in build_final_dataset.py", "boolean", "n/a", "none", "True when cropland_fraction < 0.05 (26 woredas)", "Flag for unreliable cropland-weighted soil/topo averages; test model sensitivity with/without these rows"),
+        "small_area_flag": ("Derived in build_final_dataset.py", "boolean", "n/a", "none", "True when area_km2 < 15 (11 urban/town woredas)", "Flag where 250 m SoilGrids pixels are coarse relative to woreda polygon; test model sensitivity with/without these rows"),
     }
 
     topo_meta = {
@@ -123,8 +125,8 @@ def build_data_dictionary(merged_cols: list[str], isda_cols: list[str]) -> pd.Da
             src = "SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean) + pandas post-processing"
             unit = "g/kg"
             wt = "cropland-fraction weighted"
-            proc = "Raw exported nitrogen_*_gkg divided by 10 (equivalent to /1000 from raw raster if GEE /100, or /100 if GEE /10)"
-            cav = "Yields realistic C:N ratios (median 10.6-12.4 across depths); verify GEE script divisor before final publication"
+            proc = "Raw exported nitrogen_*_gkg divided by 10 (total divisor 1000 from raw asset)"
+            cav = "The projects/soilgrids-isric/nitrogen_mean asset stores values about 10x higher than the catalog documentation states. The raw median at 1 km over Oromia is 2863 for 0-5 cm, which gives 2.86 g/kg when divided by 1000. This was confirmed on 2026-11-29. Keep using nitrogen_*_gkg_corrected; never use raw nitrogen_*_gkg."
         else:
             prop = col.split("_")[0]
             depth = col.split("_")[1] + "-" + col.split("_")[2]
@@ -210,8 +212,12 @@ def main() -> None:
         corr_col = f"nitrogen_{d}_gkg_corrected"
         merged[corr_col] = merged[raw_col] / 10.0
 
-    # Reorder columns logically: IDs, topo, soil (with corrected N right after raw N), provenance
-    prov_cols = ["soil_valid_fraction", "topo_scale_m", "soil_scale_m", "script_version"]
+    # Add reliability flags instead of dropping rows
+    merged["low_crop_flag"] = merged["cropland_fraction"] < 0.05
+    merged["small_area_flag"] = merged["area_km2"] < 15.0
+
+    # Reorder columns logically: IDs, topo, soil (with corrected N right after raw N), flags, provenance
+    prov_cols = ["soil_valid_fraction", "low_crop_flag", "small_area_flag", "topo_scale_m", "soil_scale_m", "script_version"]
     other_cols = [c for c in merged.columns if c not in prov_cols]
     merged = merged[other_cols + prov_cols].sort_values("adm3_pcode").reset_index(drop=True)
 

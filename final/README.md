@@ -4,9 +4,9 @@ This directory contains the validated, documented, static (time-invariant) wored
 
 ## Output Files
 
-- [`soil_topography_woreda_static.csv`](soil_topography_woreda_static.csv) — Primary merged dataset (349 rows × 63 columns): Copernicus DEM GLO-30 topography + SoilGrids 250 m properties (including both raw exported `nitrogen_*_gkg` and corrected `nitrogen_*_gkg_corrected`).
+- [`soil_topography_woreda_static.csv`](soil_topography_woreda_static.csv) — Primary merged dataset (349 rows × 65 columns): Copernicus DEM GLO-30 topography + SoilGrids 250 m properties (including both raw exported `nitrogen_*_gkg`, corrected `nitrogen_*_gkg_corrected`, and reliability flags `low_crop_flag`, `small_area_flag`).
 - [`isda_nutrients_woreda_static.csv`](isda_nutrients_woreda_static.csv) — Separate iSDAsoil 30 m extractable nutrients (P, K, Zn, S at 0–20 and 20–50 cm; 349 rows × 18 columns).
-- [`soil_topography_isda_woreda_static.csv`](soil_topography_isda_woreda_static.csv) — Convenience combined table merging `soil_topography_woreda_static.csv` and `isda_nutrients_woreda_static.csv` on `adm3_pcode` (349 rows × 74 columns; SoilGrids columns are never replaced by iSDA columns).
+- [`soil_topography_isda_woreda_static.csv`](soil_topography_isda_woreda_static.csv) — Convenience combined table merging `soil_topography_woreda_static.csv` and `isda_nutrients_woreda_static.csv` on `adm3_pcode` (349 rows × 76 columns; SoilGrids columns are never replaced by iSDA columns).
 - [`data_dictionary.csv`](data_dictionary.csv) — Column-level metadata (source, unit, depth, weighting, processing, caveats) updated for `v3.0`.
 - [`validation_report.md`](validation_report.md) — Full results of partition, nitrogen scale, shared-mask, plausibility, and iSDA validation checks.
 
@@ -16,7 +16,8 @@ This directory contains the validated, documented, static (time-invariant) wored
 - **Boundaries:** `eth_admin3` asset filtered to `adm1_name == "Oromia"` (349 woredas, keyed by `adm3_pcode`).
 - **Cropland weighting:** ESA WorldCover v200 (2021, 10 m, class 40) converted to per-pixel cropland fraction (`0–1`).
 - **Topography:** Copernicus DEM GLO-30 (30 m). `elevation_stdDev` and `slope_stdDev` were computed in `v3.0` as $\sqrt{\mathbb{E}[x^2] - (\mathbb{E}[x])^2}$ rather than Earth Engine's built-in `stdDev` reducer (differences up to ~0.4 m on `elevation_stdDev` due to edge-pixel weighting). `aspect` is a circular mean from mean `sin`/`cos` excluding flat pixels.
-- **Nitrogen correction:** Raw exported `nitrogen_*_gkg` values were ~10× too high (C:N ratio ~1.1–1.25). Both raw columns and corrected `nitrogen_*_gkg_corrected` (`raw / 10`, yielding C:N ratios ~10.6–12.4) are included.
+- **Nitrogen correction:** The `projects/soilgrids-isric/nitrogen_mean` asset stores values about 10× higher than the catalog documentation states. The raw median at 1 km over Oromia is 2863 for 0–5 cm, which gives 2.86 g/kg when divided by 1000. This was confirmed on 2026-11-29. Both raw columns and corrected `nitrogen_*_gkg_corrected` (`raw / 10`, yielding C:N ratios ~10.6–12.4) are included. **Keep using `nitrogen_*_gkg_corrected`; never use the raw `nitrogen_*_gkg` columns.**
+- **Reliability flags:** `low_crop_flag` (`cropland_fraction < 0.05`, 26 woredas) and `small_area_flag` (`area_km2 < 15`, 11 woredas) are included instead of dropping rows, allowing model sensitivity testing.
 
 ## Data Sources & Citations
 

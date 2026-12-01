@@ -1,0 +1,82 @@
+dataset,feature,admin_code,time,value,flag_type,reason,decision
+chirps,total_mm,ET041492,2016-04,608.3176,robust_z_gt_4.5,Robust z=6.31 (total |z|>4.5 in col: 46),Retain; valid environmental/geographic tail unless domain error
+chirps,total_mm,ET041492,2018-04,561.2389,robust_z_gt_4.5,Robust z=5.76 (total |z|>4.5 in col: 46),Retain; valid environmental/geographic tail unless domain error
+chirps,mean_mm_day,ET041492,2016-04,20.2773,robust_z_gt_4.5,Robust z=6.41 (total |z|>4.5 in col: 48),Retain; valid environmental/geographic tail unless domain error
+chirps,mean_mm_day,ET041492,2018-04,18.708,robust_z_gt_4.5,Robust z=5.86 (total |z|>4.5 in col: 48),Retain; valid environmental/geographic tail unless domain error
+chirps,rainy_days,ET040611,2024-08,27.9267,robust_z_gt_4.5,Robust z=5.26 (total |z|>4.5 in col: 126),Retain; valid environmental/geographic tail unless domain error
+chirps,rainy_days,ET040609,2024-08,27.6143,robust_z_gt_4.5,Robust z=5.18 (total |z|>4.5 in col: 126),Retain; valid environmental/geographic tail unless domain error
+chirps,max_daily_mm,ET041503,2021-10,163.6553,robust_z_gt_4.5,Robust z=8.17 (total |z|>4.5 in col: 37),Retain; valid environmental/geographic tail unless domain error
+chirps,max_daily_mm,ET040822,2019-10,157.7063,robust_z_gt_4.5,Robust z=7.83 (total |z|>4.5 in col: 37),Retain; valid environmental/geographic tail unless domain error
+chirps,sd_daily_mm,ET040813,2019-10,32.593,robust_z_gt_4.5,Robust z=5.77 (total |z|>4.5 in col: 6),Retain; valid environmental/geographic tail unless domain error
+chirps,sd_daily_mm,ET040822,2019-10,29.4894,robust_z_gt_4.5,Robust z=5.11 (total |z|>4.5 in col: 6),Retain; valid environmental/geographic tail unless domain error
+chirps,max5day_mm,ET040813,2019-10,246.5483,robust_z_gt_4.5,Robust z=5.02 (total |z|>4.5 in col: 3),Retain; valid environmental/geographic tail unless domain error
+chirps,max5day_mm,ET040822,2019-10,230.6645,robust_z_gt_4.5,Robust z=4.63 (total |z|>4.5 in col: 3),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_pet_mm,ET041210,2019-03,214.7614,robust_z_gt_4.5,Robust z=5.01 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_pet_mm,ET041210,2022-03,205.8468,robust_z_gt_4.5,Robust z=4.54 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_soil_mm,ET040317,2015-06,343.4451,robust_z_gt_4.5,Robust z=6.88 (total |z|>4.5 in col: 1446),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_soil_mm,ET040317,2015-07,343.4451,robust_z_gt_4.5,Robust z=6.88 (total |z|>4.5 in col: 1446),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_vpd_kpa,ET041807,2018-01,3.6905,robust_z_gt_4.5,Robust z=5.49 (total |z|>4.5 in col: 18),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_vpd_kpa,ET041809,2018-01,3.6661,robust_z_gt_4.5,Robust z=5.44 (total |z|>4.5 in col: 18),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_vs_ms,ET041020,2017-07,5.9747,robust_z_gt_4.5,Robust z=11.57 (total |z|>4.5 in col: 185),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_vs_ms,ET041020,2021-07,5.9205,robust_z_gt_4.5,Robust z=11.43 (total |z|>4.5 in col: 185),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_srad_wm2,ET040199,2024-08,111.6457,robust_z_gt_4.5,Robust z=-4.84 (total |z|>4.5 in col: 53),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_srad_wm2,ET040102,2024-08,112.2005,robust_z_gt_4.5,Robust z=-4.82 (total |z|>4.5 in col: 53),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_pr_mm,ET041097,2024-08,501.0,robust_z_gt_4.5,Robust z=5.13 (total |z|>4.5 in col: 13),Retain; valid environmental/geographic tail unless domain error
+terraclimate,tc_pr_mm,ET041604,2015-06,467.4118,robust_z_gt_4.5,Robust z=4.73 (total |z|>4.5 in col: 13),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_td2m_max_c,ET040613,2017-12,3.593,robust_z_gt_4.5,Robust z=-5.27 (total |z|>4.5 in col: 11),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_td2m_max_c,ET040613,2024-12,4.0124,robust_z_gt_4.5,Robust z=-5.10 (total |z|>4.5 in col: 11),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_u10_ms,ET041291,2015-03,-4.5595,robust_z_gt_4.5,Robust z=-6.60 (total |z|>4.5 in col: 224),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_u10_ms,ET041291,2019-02,-4.487,robust_z_gt_4.5,Robust z=-6.49 (total |z|>4.5 in col: 224),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_v10_ms,ET042209,2022-07,5.1346,robust_z_gt_4.5,Robust z=11.54 (total |z|>4.5 in col: 1888),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_v10_ms,ET041290,2021-07,5.1085,robust_z_gt_4.5,Robust z=11.48 (total |z|>4.5 in col: 1888),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_wind_speed_ms,ET042104,2023-07,5.5683,robust_z_gt_4.5,Robust z=8.31 (total |z|>4.5 in col: 823),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_wind_speed_ms,ET042104,2021-07,5.4125,robust_z_gt_4.5,Robust z=8.04 (total |z|>4.5 in col: 823),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_ssrd_wm2,ET041482,2021-07,98.0979,robust_z_gt_4.5,Robust z=-4.67 (total |z|>4.5 in col: 4),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_ssrd_wm2,ET041518,2021-07,99.5878,robust_z_gt_4.5,Robust z=-4.62 (total |z|>4.5 in col: 4),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_pev_mm,ET040201,2015-01,416.9415,domain_range,"Outside [0, 400] (total flagged in col: 2815)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_pev_mm,ET040201,2015-02,423.368,domain_range,"Outside [0, 400] (total flagged in col: 2815)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_pev_mm,ET040201,2015-03,467.5456,domain_range,"Outside [0, 400] (total flagged in col: 2815)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_pev_mm,ET040201,2015-04,467.9587,domain_range,"Outside [0, 400] (total flagged in col: 2815)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_pev_mm,ET040201,2016-01,413.9127,domain_range,"Outside [0, 400] (total flagged in col: 2815)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_pev_mm,ET041503,2019-03,1139.4354,robust_z_gt_4.5,Robust z=13.91 (total |z|>4.5 in col: 1556),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_pev_mm,ET041603,2017-01,1138.0409,robust_z_gt_4.5,Robust z=13.89 (total |z|>4.5 in col: 1556),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_precip_mm,ET040206,2020-09,812.9964,domain_range,"Outside [0, 800] (total flagged in col: 168)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_precip_mm,ET040206,2021-09,1197.9832,domain_range,"Outside [0, 800] (total flagged in col: 168)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_precip_mm,ET040206,2024-09,1041.1706,domain_range,"Outside [0, 800] (total flagged in col: 168)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_precip_mm,ET040206,2024-10,826.5724,domain_range,"Outside [0, 800] (total flagged in col: 168)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_precip_mm,ET040210,2021-09,804.2561,domain_range,"Outside [0, 800] (total flagged in col: 168)",Retain and flag (known dataset behavior / valid extreme)
+era5land,era5_precip_mm,ET041902,2020-09,1936.493,robust_z_gt_4.5,Robust z=17.24 (total |z|>4.5 in col: 610),Retain; valid environmental/geographic tail unless domain error
+era5land,era5_precip_mm,ET041912,2020-09,1907.9729,robust_z_gt_4.5,Robust z=16.97 (total |z|>4.5 in col: 610),Retain; valid environmental/geographic tail unless domain error
+landsat,area_km2,ET042105,2015-01,9094.2043,robust_z_gt_4.5,Robust z=18.00 (total |z|>4.5 in col: 1920),Retain; valid environmental/geographic tail unless domain error
+landsat,area_km2,ET042105,2015-02,9094.2043,robust_z_gt_4.5,Robust z=18.00 (total |z|>4.5 in col: 1920),Retain; valid environmental/geographic tail unless domain error
+landsat,valid_pixel_fraction,ET040109,2015-02,0.0,robust_z_gt_4.5,Robust z=-14.59 (total |z|>4.5 in col: 11741),Retain; valid environmental/geographic tail unless domain error
+landsat,valid_pixel_fraction,ET040116,2015-02,0.0,robust_z_gt_4.5,Robust z=-14.59 (total |z|>4.5 in col: 11741),Retain; valid environmental/geographic tail unless domain error
+landsat,mean_valid_obs_per_pixel,ET040199,2023-02,11.9026,robust_z_gt_4.5,Robust z=11.09 (total |z|>4.5 in col: 747),Retain; valid environmental/geographic tail unless domain error
+landsat,mean_valid_obs_per_pixel,ET041902,2023-01,11.6412,robust_z_gt_4.5,Robust z=10.80 (total |z|>4.5 in col: 747),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,area_km2,ET042105,static,9094.2043,robust_z_gt_4.5,Robust z=18.00 (total |z|>4.5 in col: 16),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,area_km2,ET041212,static,7851.8892,robust_z_gt_4.5,Robust z=15.36 (total |z|>4.5 in col: 16),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,northness_mean,ET041700,static,0.7676,robust_z_gt_4.5,Robust z=6.07 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,northness_mean,ET040914,static,-0.6816,robust_z_gt_4.5,Robust z=-4.90 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,eastness_mean,ET040894,static,-0.5782,robust_z_gt_4.5,Robust z=-5.45 (total |z|>4.5 in col: 5),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,eastness_mean,ET040825,static,-0.5387,robust_z_gt_4.5,Robust z=-5.09 (total |z|>4.5 in col: 5),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,eastness_crop_mean,ET040825,static,-0.6357,robust_z_gt_4.5,Robust z=-4.94 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,eastness_crop_mean,ET040894,static,-0.6071,robust_z_gt_4.5,Robust z=-4.74 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,elev_lt1500_crop_share,ET040799,static,1.0,robust_z_gt_4.5,Robust z=59.47 (total |z|>4.5 in col: 117),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,elev_lt1500_crop_share,ET041210,static,1.0,robust_z_gt_4.5,Robust z=59.47 (total |z|>4.5 in col: 117),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,elev_gte2300_crop_share,ET040609,static,1.0,robust_z_gt_4.5,Robust z=22.87 (total |z|>4.5 in col: 123),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,elev_gte2300_crop_share,ET040611,static,1.0,robust_z_gt_4.5,Robust z=22.87 (total |z|>4.5 in col: 123),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,silt_0_5cm_pct,ET041223,static,16.4422,robust_z_gt_4.5,Robust z=-4.54 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,silt_0_5cm_pct,ET041296,static,16.557,robust_z_gt_4.5,Robust z=-4.51 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,silt_5_15cm_pct,ET041223,static,15.7916,robust_z_gt_4.5,Robust z=-4.61 (total |z|>4.5 in col: 1),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,silt_15_30cm_pct,ET041223,static,15.385,robust_z_gt_4.5,Robust z=-4.88 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,silt_15_30cm_pct,ET041296,static,15.8922,robust_z_gt_4.5,Robust z=-4.72 (total |z|>4.5 in col: 2),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,soil_valid_fraction,ET042004,static,0.9095,robust_z_gt_4.5,Robust z=-1341.05 (total |z|>4.5 in col: 109),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,soil_valid_fraction,ET041700,static,0.92,robust_z_gt_4.5,Robust z=-1185.82 (total |z|>4.5 in col: 109),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_k_0_20cm_ppm,ET040799,static,613.3107,robust_z_gt_4.5,Robust z=6.71 (total |z|>4.5 in col: 3),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_k_0_20cm_ppm,ET040702,static,548.5191,robust_z_gt_4.5,Robust z=5.56 (total |z|>4.5 in col: 3),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_k_20_50cm_ppm,ET040799,static,572.7501,robust_z_gt_4.5,Robust z=5.33 (total |z|>4.5 in col: 1),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_zn_0_20cm_ppm,ET040417,static,4.8561,robust_z_gt_4.5,Robust z=4.76 (total |z|>4.5 in col: 1),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_s_0_20cm_ppm,ET040798,static,26.4129,robust_z_gt_4.5,Robust z=18.47 (total |z|>4.5 in col: 33),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_s_0_20cm_ppm,ET040198,static,26.1221,robust_z_gt_4.5,Robust z=18.19 (total |z|>4.5 in col: 33),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_s_20_50cm_ppm,ET040798,static,16.85,robust_z_gt_4.5,Robust z=18.65 (total |z|>4.5 in col: 31),Retain; valid environmental/geographic tail unless domain error
+soil_topo_isda,isda_s_20_50cm_ppm,ET040198,static,16.5085,robust_z_gt_4.5,Robust z=18.14 (total |z|>4.5 in col: 31),Retain; valid environmental/geographic tail unless domain error

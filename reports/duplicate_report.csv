@@ -1,0 +1,6 @@
+dataset,file,total_rows,exact_duplicates,primary_key,pk_duplicates,resolution
+chirps,data/raw/chirps/chirps_monthly_woreda_2015_2024.csv,41880,0,adm3_pcode+year+month,0,No duplicates observed
+terraclimate,data/raw/climate/terraclimate_woreda_monthly_2015_2024.csv,41880,0,admin_code+year+month,0,No duplicates observed
+era5land,data/raw/climate/era5land_woreda_monthly_2015_2024.csv,41880,0,admin_code+year+month,0,No duplicates observed
+landsat,data/raw/landsat_8_9/landsat_monthly_woreda_2015_2024.csv,41880,0,adm3_pcode+year+month,0,No duplicates observed
+soil_topo_isda,data/raw/soil_topography/soil_topography_isda_woreda_static.csv,349,0,adm3_pcode,0,No duplicates observed

@@ -17,9 +17,9 @@ import numpy as np
 import pandas as pd
 
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-INPUT_DIR = ROOT_DIR / "inputs"
-FINAL_DIR = ROOT_DIR / "final"
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+INPUT_DIR = ROOT_DIR / "data" / "raw" / "soil_topography" / "parts"
+FINAL_DIR = ROOT_DIR / "data" / "raw" / "soil_topography"
 
 DEPTHS = ["0_5cm", "5_15cm", "15_30cm", "30_60cm"]
 SHARED_ID_COLS = [

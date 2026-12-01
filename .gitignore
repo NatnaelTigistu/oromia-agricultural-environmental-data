@@ -1,4 +1,32 @@
+# Python environments and caches
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+
+# OS / editor files
 .DS_Store
+Thumbs.db
+
+# Credentials and Earth Engine auth
+.env
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Raw download archives, temporary/test GEE exports, and duplicate scratch folders
+*.zip
+*_TEST.csv
+*_PILOT.csv
+chirps_exports/
+landsat_exports/
+CHIRPS_2015_2024/
+LANDSAT_2015_2024/
+oromia_crop_yield_project/
+
+# Regenerable intermediate and large processed CSV outputs
+data/intermediate/*.csv
+data/processed/monthly/*.csv
+data/processed/integrated/*.csv

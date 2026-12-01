@@ -1,21 +1,22 @@
 # Final Validation Report
 
-Generated automatically by `scripts/08_validate_outputs.py`.
+Generated and executed by `scripts/validation/08_validate_outputs.py`.
 
-## Overall Status: **PASS WITH WARNINGS (Pending CSA Target & Boundary Reconciliation)**
+## Overall Status: **ALL AUTOMATED CHECKS PASSED (2 Scientific Warnings Pending External Data)**
 
-| # | Check | Status | Details |
+| # | Validation Test | Status | Details |
 |---:|---|---|---|
-| 1 | Oromia-only study area | **PASS** | Non-Oromia rows: 0 |
-| 2 | Unique primary keys | **PASS** | Duplicates: monthly=0, static=0, integrated=0 |
-| 3 | Panel completeness & join cardinality | **PASS** | monthly=41,880, static=349, integrated=41,880 |
-| 4 | Valid year/month fields | **PASS** | Years 2015–2024, Months 1–12 |
-| 5 | Landsat missingness preserved (not zero-filled) | **PASS** | 1,527 missing NDVI rows (where valid_pixel_fraction == 0) |
-| 6 | Corrected SoilGrids C:N ratio plausibility | **PASS** | Median 0-30 cm C:N ratio = 11.84 |
-| 7 | CSA Crop Yield Target Availability | **WARNING** | CSA yield records not yet supplied; dataset is ready for CSA integration, NOT yet ready for yield model training. |
-| 8 | Historical Boundary Reconciliation (2015-2024) | **WARNING** | Environmental data uses 2025 v04 boundaries (349 woredas); historical CSA woreda codes/names must be verified upon delivery. |
+| 1 | Monthly primary-key uniqueness (adm3_pcode, year, month) | **PASS** | Duplicates=0, Null key cells=0 |
+| 2 | Static primary-key uniqueness (adm3_pcode) | **PASS** | Duplicates=0, Null keys=0 |
+| 3 | Expected 349 x 120 coverage | **PASS** | Monthly rows=41,880, Woredas=349, Months/woreda=120–120 |
+| 4 | No unintended many-to-many joins | **PASS** | Exact 349-woreda alignment and 120:1 cardinality verified |
+| 5 | Column uniqueness | **PASS** | Duplicate column names: monthly=0, static=0 |
+| 6 | Source-prefix consistency | **PASS** | All dynamic sources prefixed (chirps_, tc_, era5_, landsat_); ambiguous cols=0 |
+| 7 | Static feature consistency across months | **PASS** | Checked 70 static columns across 120 months/woreda; inconsistent=0 |
+| 8 | Missingness status consistency | **PASS** | chirps_rain_intensity_status match=True, landsat_obs_status match=True |
+| 9 | SoilGrids Nitrogen Unit Audit | **WARNING** | Provisional /1000 working correction applied (C:N=10.6–12.4); pending live GEE asset metadata verification. |
+| 10 | CSA Yield Target & Historical Boundaries | **WARNING** | CSA yield records not yet supplied; 2025 eth_admin3 v04 boundaries require historical crosswalk before joining. |
 
-## Output Files Verified
-- `data/processed/monthly/oromia_environmental_monthly.csv`: 41,880 rows × 65 columns
-- `data/processed/static/oromia_soil_topography_static.csv`: 349 rows × 76 columns
-- `data/processed/integrated/oromia_environmental_integrated.csv`: 41,880 rows × 135 columns
+## Verified Output Dimensions
+- Canonical Master Dataset (`data/processed/monthly/oromia_environmental_monthly.csv`): **41,880 rows × 137 columns**
+- Independent Static Reference (`data/processed/static/oromia_soil_topography_static.csv`): **349 rows × 76 columns**

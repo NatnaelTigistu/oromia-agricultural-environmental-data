@@ -14,7 +14,6 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_DIR))
 
 from scripts.paths import (  # noqa: E402
-    INTEGRATED_DIR,
     META_DIR,
     MONTHLY_DIR,
     RAW_DIR,
@@ -45,17 +44,14 @@ class TestProcessedDatasets(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.monthly = pd.read_csv(MONTHLY_DIR / "oromia_environmental_monthly.csv")
         cls.static = pd.read_csv(STATIC_DIR / "oromia_soil_topography_static.csv")
-        cls.integrated = pd.read_csv(INTEGRATED_DIR / "oromia_environmental_integrated.csv")
 
     def test_row_counts_and_cardinality(self) -> None:
-        self.assertEqual(len(self.monthly), 41880)
-        self.assertEqual(len(self.static), 349)
-        self.assertEqual(len(self.integrated), 41880)
+        self.assertEqual(self.monthly.shape, (41880, 137))
+        self.assertEqual(self.static.shape, (349, 76))
 
     def test_unique_primary_keys(self) -> None:
         self.assertFalse(self.monthly.duplicated(["adm3_pcode", "year", "month"]).any())
         self.assertFalse(self.static.duplicated(["adm3_pcode"]).any())
-        self.assertFalse(self.integrated.duplicated(["adm3_pcode", "year", "month"]).any())
 
     def test_geographic_consistency(self) -> None:
         self.assertEqual(set(self.monthly["adm1_name"]), {"Oromia"})
@@ -84,6 +80,17 @@ class TestProcessedDatasets(unittest.TestCase):
         self.assertTrue(self.static["cropland_fraction"].between(0, 1).all())
         cn_med = float(self.static["cn_ratio_0_30cm"].median())
         self.assertTrue(8.0 <= cn_med <= 16.0, f"Unexpected median C:N ratio: {cn_med}")
+
+    def test_missingness_status_consistency(self) -> None:
+        ri_na = self.monthly["chirps_rain_intensity_mm_day"].isna()
+        ri_status_na = self.monthly["chirps_rain_intensity_status"].isin(
+            ["no_rainy_days", "trace_rainfall", "missing_source_data"]
+        )
+        self.assertTrue((ri_na == ri_status_na).all())
+
+        ls_na = self.monthly["landsat_ndvi_mean"].isna()
+        ls_status_na = self.monthly["landsat_obs_status"] == "cloud_masked_unavailable"
+        self.assertTrue((ls_na == ls_status_na).all())
 
 
 if __name__ == "__main__":

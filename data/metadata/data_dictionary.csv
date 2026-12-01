@@ -170,3 +170,5 @@ nitrogen_0_30cm_gkg,engineered_static,float,g/kg,processed,Thickness-weighted 0-
 cec_0_30cm_cmolckg,engineered_static,float,cmol(c)/kg,processed,Thickness-weighted 0-30 cm SoilGrids CEC
 bdod_0_30cm_kgdm3,engineered_static,float,kg/dm3,processed,Thickness-weighted 0-30 cm SoilGrids bulk density
 cn_ratio_0_30cm,engineered_static,float,ratio,processed,soc_0_30cm_gkg / nitrogen_0_30cm_gkg
+chirps_rain_intensity_status,chirps,str,category,processed,Missingness reason for chirps_rain_intensity_mm_day (valid / no_rainy_days / trace_rainfall / missing_source_data)
+landsat_obs_status,landsat,str,category,processed,Observation availability status for Landsat 8/9 (valid_adequate / valid_low_coverage / cloud_masked_unavailable / missing_source_data)

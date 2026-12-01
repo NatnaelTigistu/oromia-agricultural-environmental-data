@@ -1,0 +1,6 @@
+dataset_id,planned_start,planned_end,actual_start,actual_end,expected_months,actual_months,expected_rows,actual_rows,missing_woreda_months,notes
+chirps_v2,2015-01,2024-12,2015-01,2024-12,120,120,41880,41880,0,Complete 349 woredas x 120 months; 0% missingness
+terraclimate,2015-01,2024-12,2015-01,2024-12,120,120,41880,41880,0,Complete 349 woredas x 120 months; 0% missingness
+era5_land,2015-01,2024-12,2015-01,2024-12,120,120,41880,41880,0,Complete 349 woredas x 120 months; 0% missingness
+landsat_8_9,2015-01,2024-12,2015-01,2024-12,120,120,41880,41880,1527,All 41880 rows present; 1527 rows (3.65%) have NaN vegetation indices due to cloud cover (highest in Jul 17.05% and Aug 11.09%); Landsat 9 active from late 2021
+soil_topography_isda,Static,Static,Static,Static,1,1,349,349,0,Static woreda-level table; cropland mask uses ESA WorldCover v200 (2021)

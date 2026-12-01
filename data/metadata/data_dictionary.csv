@@ -1,0 +1,172 @@
+column_name,category,data_type,unit,stage,description
+adm3_pcode,admin,str,code,raw+processed,Primary woreda P-code (ET04xxxx) from HDX/OCHA COD-AB v04
+adm3_name,admin,str,name,raw+processed,Woreda (admin3) name
+adm2_name,admin,str,name,raw+processed,Zone (admin2) name
+adm2_pcode,admin,str,code,raw+processed,Zone (admin2) P-code
+adm1_name,admin,str,name,raw+processed,Region (admin1) name (Oromia)
+adm1_pcode,admin,str,code,raw+processed,Region (admin1) P-code (ET04)
+year,time,int,year,raw+processed,Calendar year (2015-2024)
+month,time,int,month,raw+processed,Calendar month (1-12)
+n_days_in_month,time,int,days,raw+processed,Number of calendar days in month (28-31)
+total_mm,chirps,float,mm/month,raw_only,Total monthly precipitation (renamed chirps_total_mm)
+mean_mm_day,chirps,float,mm/day,raw_only,Mean daily precipitation in month (renamed chirps_mean_mm_day)
+rainy_days,chirps,float,days,raw_only,Woreda-mean count of days with precipitation >= 1 mm/day (renamed chirps_rainy_days)
+max_daily_mm,chirps,float,mm/day,raw_only,Maximum daily precipitation in month (renamed chirps_max_daily_mm)
+sd_daily_mm,chirps,float,mm/day,raw_only,Population SD of daily precipitation in month (renamed chirps_sd_daily_mm)
+max5day_mm,chirps,float,mm,raw_only,Maximum 5-day rolling precipitation ending in month (renamed chirps_max5day_mm)
+max_dry_spell_days,chirps,float,days,raw_only,Longest consecutive dry days (<1 mm/day) within month (renamed chirps_max_dry_spell_days)
+rain_thresh_mm,chirps_meta,float,mm/day,raw_only,Rainy-day threshold constant (1 mm/day; excluded)
+window_days,chirps_meta,int,days,raw_only,Rolling accumulation window constant (5 days; excluded)
+chirps_scale_m,chirps_meta,int,m,raw_only,GEE reduction scale constant (5566 m; excluded)
+script_version,GEE script v3.0,str/int,text,raw+processed,GEE extraction script version and date (v3.0 (2026-11-29)) (depth: n/a; Constant provenance column)
+admin_code,admin,str,code,raw_only,Original woreda code in climate files (standardized to adm3_pcode)
+admin_name,admin,str,name,raw_only,Original woreda name in climate files
+zone_name,admin,str,name,raw_only,Original zone name in climate files
+region_name,admin,str,name,raw_only,Original region name in climate files
+tc_tmmn_c,terraclimate,float,degC,raw+processed,Monthly minimum temperature
+tc_tmmx_c,terraclimate,float,degC,raw+processed,Monthly maximum temperature
+tc_tmean_c,terraclimate,float,degC,raw+processed,Monthly mean temperature ((tmmn + tmmx)/2)
+tc_aet_mm,terraclimate,float,mm/month,raw+processed,Actual evapotranspiration
+tc_pet_mm,terraclimate,float,mm/month,raw+processed,Reference potential evapotranspiration (primary PET)
+tc_def_mm,terraclimate,float,mm/month,raw+processed,Climatic water deficit (PET - AET)
+tc_soil_mm,terraclimate,float,mm,raw+processed,Soil moisture
+tc_vpd_kpa,terraclimate,float,kPa,raw+processed,Vapor pressure deficit
+tc_vap_kpa,terraclimate,float,kPa,raw+processed,Vapor pressure
+tc_vs_ms,terraclimate,float,m/s,raw+processed,Wind speed at 10 m (primary wind speed)
+tc_srad_wm2,terraclimate,float,W/m2,raw+processed,Downward surface shortwave radiation
+tc_pdsi,terraclimate,float,dimensionless,raw+processed,Palmer Drought Severity Index
+tc_pr_mm,terraclimate,float,mm/month,raw+processed,TerraClimate precipitation (QC-only; use CHIRPS as primary)
+centroid_fallback,climate_qc,int,flag (0/1),raw_only,"Indicator if centroid fallback was used (constant 0 across all 83,760 rows; excluded)"
+era5_t2m_mean_c,era5_land,float,degC,raw+processed,2 m air temperature monthly mean
+era5_t2m_min_c,era5_land,float,degC,raw+processed,2 m air temperature monthly min
+era5_t2m_max_c,era5_land,float,degC,raw+processed,2 m air temperature monthly max
+era5_td2m_mean_c,era5_land,float,degC,raw+processed,2 m dewpoint temperature monthly mean
+era5_td2m_min_c,era5_land,float,degC,raw+processed,2 m dewpoint temperature monthly min
+era5_td2m_max_c,era5_land,float,degC,raw+processed,2 m dewpoint temperature monthly max
+era5_rh_pct,era5_land,float,%,raw+processed,Relative humidity derived from t2m and td2m
+era5_u10_ms,era5_land,float,m/s,raw+processed,10 m u-component of wind
+era5_v10_ms,era5_land,float,m/s,raw+processed,10 m v-component of wind
+era5_wind_speed_ms,era5_land,float,m/s,raw+processed,Resultant 10 m wind speed
+era5_surface_pressure_kpa,era5_land,float,kPa,raw+processed,Surface pressure
+era5_ssrd_wm2,era5_land,float,W/m2,raw+processed,Surface solar radiation downwards
+era5_pev_mm,era5_land,float,mm/month,raw+processed,Potential evaporation (low-trust; extreme >400 mm in 6.7% of rows)
+era5_precip_mm,era5_land,float,mm/month,raw+processed,ERA5-Land total precipitation (QC-only; runs wet in highlands)
+era5_wind_dir_deg,era5_land,float,deg,raw+processed,Wind direction in degrees
+area_km2,Boundary file (eth_admin3),float,km2,raw+processed,Polygon area in km2 (depth: n/a; Use with small_area_flag to identify small urban/town woredas (<15 km2) where 250 m soil pixels are coarse)
+n_images_total,landsat,int,count,raw_only,Total Landsat 8+9 scenes intersecting woreda in month (renamed landsat_n_images_total)
+n_images_l9,landsat,int,count,raw_only,Landsat 9 scenes intersecting woreda in month (renamed landsat_n_images_l9)
+ndvi_mean,landsat,float,index (-1..1),raw_only,Woreda mean of monthly pixel-median cropland NDVI; -9999 in raw (renamed landsat_ndvi_mean)
+ndvi_median,landsat,float,index (-1..1),raw_only,Woreda median of monthly pixel-median cropland NDVI (renamed landsat_ndvi_median)
+ndvi_max_mean,landsat,float,index (-1..1),raw_only,Woreda mean of monthly pixel-max cropland NDVI (renamed landsat_ndvi_max_mean)
+evi_mean,landsat,float,index,raw_only,Woreda mean of monthly pixel-median cropland EVI (renamed landsat_evi_mean)
+evi_median,landsat,float,index,raw_only,Woreda median of monthly pixel-median cropland EVI (renamed landsat_evi_median)
+ndmi_mean,landsat,float,index (-1..1),raw_only,Woreda mean of monthly pixel-median cropland NDMI (renamed landsat_ndvi_mean)
+valid_pixel_fraction,landsat,float,fraction (0..1),raw_only,Fraction of cropland pixels with >= 1 clear observation (renamed landsat_valid_pixel_fraction)
+mean_valid_obs_per_pixel,landsat,float,count,raw_only,Mean clear observations per cropland pixel (renamed landsat_mean_valid_obs_per_pixel)
+scale_m,landsat_meta,int,m,raw_only,GEE reduction scale constant (30 m; excluded)
+crop_only,landsat_meta,bool,bool,raw_only,Cropland-only mask flag constant (True; excluded)
+cropland_fraction,"ESA WorldCover v200 (2021), 10 m, class 40",float,fraction (0-1),raw+processed,Share of woreda area classified as cropland (class 40) in 2021 (depth: n/a; 2021 static snapshot; does not distinguish crop types; very low values (<0.01) make cropland-weighted means unreliable)
+elevation_mean,"Copernicus DEM GLO-30, 30 m",float,m,raw+processed,"Mean elevation over all pixels in woreda (depth: n/a; GLO-30 is a Digital Surface Model (DSM, includes canopy/buildings), not bare-earth DTM)"
+elevation_stdDev,"Copernicus DEM GLO-30, 30 m",float,m,raw+processed,Computed as sqrt(mean(x^2) - mean^2) in GEE v3.0 (depth: n/a; Differs by up to ~0.4 m from EE's built-in stdDev reducer due to edge-pixel weighting; DSM caveat applies)
+slope_mean,"Copernicus DEM GLO-30, 30 m",float,deg,raw+processed,Mean of ee.Terrain.slope over all pixels (depth: n/a; Derived from GLO-30 DSM)
+slope_stdDev,"Copernicus DEM GLO-30, 30 m",float,deg,raw+processed,Computed as sqrt(mean(x^2) - mean^2) of ee.Terrain.slope (depth: n/a; Differs slightly from EE's built-in stdDev reducer due to edge-pixel weighting)
+aspect_mean,"Copernicus DEM GLO-30, 30 m",float,"deg (0-360, clockwise from N)",raw+processed,"atan2(mean(sin), mean(cos)) of ee.Terrain.aspect; flat pixels excluded (depth: n/a; Weak predictor at woreda level because opposing slopes cancel out)"
+northness_mean,"Copernicus DEM GLO-30, 30 m",float,unitless (-1 to 1),raw+processed,Mean of cos(aspect) over non-flat pixels (depth: n/a; Captures north-south slope orientation)
+eastness_mean,"Copernicus DEM GLO-30, 30 m",float,unitless (-1 to 1),raw+processed,Mean of sin(aspect) over non-flat pixels (depth: n/a; Captures east-west slope orientation)
+elevation_crop_mean,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,m,raw+processed,Mean elevation weighted by per-pixel cropland fraction; empty if no cropland (depth: n/a; GLO-30 is a DSM; unreliable if cropland_fraction is very small)
+slope_crop_mean,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,deg,raw+processed,Mean slope weighted by per-pixel cropland fraction; empty if no cropland (depth: n/a; Unreliable if cropland_fraction is very small)
+aspect_crop_mean,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,"deg (0-360, clockwise from N)",raw+processed,Circular mean from cropland-weighted sin/cos of aspect (depth: n/a; Opposing slopes cancel at woreda scale)
+northness_crop_mean,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,unitless (-1 to 1),raw+processed,Cropland-weighted mean of cos(aspect) (depth: n/a; Unreliable if cropland_fraction is very small)
+eastness_crop_mean,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,unitless (-1 to 1),raw+processed,Cropland-weighted mean of sin(aspect) (depth: n/a; Unreliable if cropland_fraction is very small)
+elev_lt1500_crop_share,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,fraction (0-1),raw+processed,Share of woreda cropland below 1500 m (kolla/lowland) (depth: n/a; Shares across the 3 elevation bands sum to 1)
+elev_1500_2300_crop_share,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,fraction (0-1),raw+processed,Share of woreda cropland between 1500 and 2300 m (woina dega/midland) (depth: n/a; Shares across the 3 elevation bands sum to 1)
+elev_gte2300_crop_share,"Copernicus DEM GLO-30 (30 m) + ESA WorldCover v200 (2021, class 40)",float,fraction (0-1),raw+processed,Share of woreda cropland at or above 2300 m (dega/highland) (depth: n/a; Shares across the 3 elevation bands sum to 1)
+soc_0_5cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/soc_mean),float,g/kg,raw+processed,Soil organic carbon; stored value / 10; empty if no cropland (depth: 0-5cm; 250 m pixels coarse for small urban woredas)
+soc_5_15cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/soc_mean),float,g/kg,raw+processed,Soil organic carbon; stored value / 10; empty if no cropland (depth: 5-15cm; 250 m pixels coarse for small urban woredas)
+soc_15_30cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/soc_mean),float,g/kg,raw+processed,Soil organic carbon; stored value / 10; empty if no cropland (depth: 15-30cm; 250 m pixels coarse for small urban woredas)
+soc_30_60cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/soc_mean),float,g/kg,raw+processed,Soil organic carbon; stored value / 10; empty if no cropland (depth: 30-60cm; 250 m pixels coarse for small urban woredas)
+phh2o_0_5cm_ph,SoilGrids 250 m (projects/soilgrids-isric/phh2o_mean),float,pH (water),raw+processed,Soil pH in H2O; stored value / 10; empty if no cropland (depth: 0-5cm; 250 m pixels coarse for small urban woredas)
+phh2o_5_15cm_ph,SoilGrids 250 m (projects/soilgrids-isric/phh2o_mean),float,pH (water),raw+processed,Soil pH in H2O; stored value / 10; empty if no cropland (depth: 5-15cm; 250 m pixels coarse for small urban woredas)
+phh2o_15_30cm_ph,SoilGrids 250 m (projects/soilgrids-isric/phh2o_mean),float,pH (water),raw+processed,Soil pH in H2O; stored value / 10; empty if no cropland (depth: 15-30cm; 250 m pixels coarse for small urban woredas)
+phh2o_30_60cm_ph,SoilGrids 250 m (projects/soilgrids-isric/phh2o_mean),float,pH (water),raw+processed,Soil pH in H2O; stored value / 10; empty if no cropland (depth: 30-60cm; 250 m pixels coarse for small urban woredas)
+clay_0_5cm_pct,SoilGrids 250 m (projects/soilgrids-isric/clay_mean),float,% (g/100g),raw+processed,Clay content; stored value / 10; empty if no cropland (depth: 0-5cm; clay + sand + silt sums to ~100%)
+clay_5_15cm_pct,SoilGrids 250 m (projects/soilgrids-isric/clay_mean),float,% (g/100g),raw+processed,Clay content; stored value / 10; empty if no cropland (depth: 5-15cm; clay + sand + silt sums to ~100%)
+clay_15_30cm_pct,SoilGrids 250 m (projects/soilgrids-isric/clay_mean),float,% (g/100g),raw+processed,Clay content; stored value / 10; empty if no cropland (depth: 15-30cm; clay + sand + silt sums to ~100%)
+clay_30_60cm_pct,SoilGrids 250 m (projects/soilgrids-isric/clay_mean),float,% (g/100g),raw+processed,Clay content; stored value / 10; empty if no cropland (depth: 30-60cm; clay + sand + silt sums to ~100%)
+sand_0_5cm_pct,SoilGrids 250 m (projects/soilgrids-isric/sand_mean),float,% (g/100g),raw+processed,Sand content; stored value / 10; empty if no cropland (depth: 0-5cm; clay + sand + silt sums to ~100%)
+sand_5_15cm_pct,SoilGrids 250 m (projects/soilgrids-isric/sand_mean),float,% (g/100g),raw+processed,Sand content; stored value / 10; empty if no cropland (depth: 5-15cm; clay + sand + silt sums to ~100%)
+sand_15_30cm_pct,SoilGrids 250 m (projects/soilgrids-isric/sand_mean),float,% (g/100g),raw+processed,Sand content; stored value / 10; empty if no cropland (depth: 15-30cm; clay + sand + silt sums to ~100%)
+sand_30_60cm_pct,SoilGrids 250 m (projects/soilgrids-isric/sand_mean),float,% (g/100g),raw+processed,Sand content; stored value / 10; empty if no cropland (depth: 30-60cm; clay + sand + silt sums to ~100%)
+silt_0_5cm_pct,SoilGrids 250 m (projects/soilgrids-isric/silt_mean),float,% (g/100g),raw+processed,Silt content; stored value / 10; empty if no cropland (depth: 0-5cm; clay + sand + silt sums to ~100%)
+silt_5_15cm_pct,SoilGrids 250 m (projects/soilgrids-isric/silt_mean),float,% (g/100g),raw+processed,Silt content; stored value / 10; empty if no cropland (depth: 5-15cm; clay + sand + silt sums to ~100%)
+silt_15_30cm_pct,SoilGrids 250 m (projects/soilgrids-isric/silt_mean),float,% (g/100g),raw+processed,Silt content; stored value / 10; empty if no cropland (depth: 15-30cm; clay + sand + silt sums to ~100%)
+silt_30_60cm_pct,SoilGrids 250 m (projects/soilgrids-isric/silt_mean),float,% (g/100g),raw+processed,Silt content; stored value / 10; empty if no cropland (depth: 30-60cm; clay + sand + silt sums to ~100%)
+nitrogen_0_5cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean),float,g/kg (UNCORRECTED RAW EXPORT),raw+processed,Total nitrogen as exported by GEE script (labelled /100); empty if no cropland (depth: 0-5cm; WARNING: ~10x too high (C:N ~1.1-1.25); use nitrogen_*_gkg_corrected for modeling)
+nitrogen_5_15cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean),float,g/kg (UNCORRECTED RAW EXPORT),raw+processed,Total nitrogen as exported by GEE script (labelled /100); empty if no cropland (depth: 5-15cm; WARNING: ~10x too high (C:N ~1.1-1.25); use nitrogen_*_gkg_corrected for modeling)
+nitrogen_15_30cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean),float,g/kg (UNCORRECTED RAW EXPORT),raw+processed,Total nitrogen as exported by GEE script (labelled /100); empty if no cropland (depth: 15-30cm; WARNING: ~10x too high (C:N ~1.1-1.25); use nitrogen_*_gkg_corrected for modeling)
+nitrogen_30_60cm_gkg,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean),float,g/kg (UNCORRECTED RAW EXPORT),raw+processed,Total nitrogen as exported by GEE script (labelled /100); empty if no cropland (depth: 30-60cm; WARNING: ~10x too high (C:N ~1.1-1.25); use nitrogen_*_gkg_corrected for modeling)
+cec_0_5cm_cmolckg,SoilGrids 250 m (projects/soilgrids-isric/cec_mean),float,cmol(c)/kg,raw+processed,Cation exchange capacity (pH 7); stored value / 10; empty if no cropland (depth: 0-5cm; 250 m pixels coarse for small urban woredas)
+cec_5_15cm_cmolckg,SoilGrids 250 m (projects/soilgrids-isric/cec_mean),float,cmol(c)/kg,raw+processed,Cation exchange capacity (pH 7); stored value / 10; empty if no cropland (depth: 5-15cm; 250 m pixels coarse for small urban woredas)
+cec_15_30cm_cmolckg,SoilGrids 250 m (projects/soilgrids-isric/cec_mean),float,cmol(c)/kg,raw+processed,Cation exchange capacity (pH 7); stored value / 10; empty if no cropland (depth: 15-30cm; 250 m pixels coarse for small urban woredas)
+cec_30_60cm_cmolckg,SoilGrids 250 m (projects/soilgrids-isric/cec_mean),float,cmol(c)/kg,raw+processed,Cation exchange capacity (pH 7); stored value / 10; empty if no cropland (depth: 30-60cm; 250 m pixels coarse for small urban woredas)
+bdod_0_5cm_kgdm3,SoilGrids 250 m (projects/soilgrids-isric/bdod_mean),float,kg/dm3,raw+processed,Bulk density of fine earth; stored value / 100; empty if no cropland (depth: 0-5cm; 250 m pixels coarse for small urban woredas)
+bdod_5_15cm_kgdm3,SoilGrids 250 m (projects/soilgrids-isric/bdod_mean),float,kg/dm3,raw+processed,Bulk density of fine earth; stored value / 100; empty if no cropland (depth: 5-15cm; 250 m pixels coarse for small urban woredas)
+bdod_15_30cm_kgdm3,SoilGrids 250 m (projects/soilgrids-isric/bdod_mean),float,kg/dm3,raw+processed,Bulk density of fine earth; stored value / 100; empty if no cropland (depth: 15-30cm; 250 m pixels coarse for small urban woredas)
+bdod_30_60cm_kgdm3,SoilGrids 250 m (projects/soilgrids-isric/bdod_mean),float,kg/dm3,raw+processed,Bulk density of fine earth; stored value / 100; empty if no cropland (depth: 30-60cm; 250 m pixels coarse for small urban woredas)
+nitrogen_0_5cm_gkg_corrected,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean) + pandas post-processing,float,g/kg,raw+processed,"Raw exported nitrogen_*_gkg divided by 10 (total divisor 1000 from raw asset) (depth: 0-5cm; The projects/soilgrids-isric/nitrogen_mean asset stores values about 10x higher than the catalog documentation states. The raw median at 1 km over Oromia is 2863 for 0-5 cm, which gives 2.86 g/kg when divided by 1000. This was confirmed on 2026-11-29. Keep using nitrogen_*_gkg_corrected; never use raw nitrogen_*_gkg.)"
+nitrogen_5_15cm_gkg_corrected,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean) + pandas post-processing,float,g/kg,raw+processed,"Raw exported nitrogen_*_gkg divided by 10 (total divisor 1000 from raw asset) (depth: 5-15cm; The projects/soilgrids-isric/nitrogen_mean asset stores values about 10x higher than the catalog documentation states. The raw median at 1 km over Oromia is 2863 for 0-5 cm, which gives 2.86 g/kg when divided by 1000. This was confirmed on 2026-11-29. Keep using nitrogen_*_gkg_corrected; never use raw nitrogen_*_gkg.)"
+nitrogen_15_30cm_gkg_corrected,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean) + pandas post-processing,float,g/kg,raw+processed,"Raw exported nitrogen_*_gkg divided by 10 (total divisor 1000 from raw asset) (depth: 15-30cm; The projects/soilgrids-isric/nitrogen_mean asset stores values about 10x higher than the catalog documentation states. The raw median at 1 km over Oromia is 2863 for 0-5 cm, which gives 2.86 g/kg when divided by 1000. This was confirmed on 2026-11-29. Keep using nitrogen_*_gkg_corrected; never use raw nitrogen_*_gkg.)"
+nitrogen_30_60cm_gkg_corrected,SoilGrids 250 m (projects/soilgrids-isric/nitrogen_mean) + pandas post-processing,float,g/kg,raw+processed,"Raw exported nitrogen_*_gkg divided by 10 (total divisor 1000 from raw asset) (depth: 30-60cm; The projects/soilgrids-isric/nitrogen_mean asset stores values about 10x higher than the catalog documentation states. The raw median at 1 km over Oromia is 2863 for 0-5 cm, which gives 2.86 g/kg when divided by 1000. This was confirmed on 2026-11-29. Keep using nitrogen_*_gkg_corrected; never use raw nitrogen_*_gkg.)"
+soil_valid_fraction,"SoilGrids 250 m (projects/soilgrids-isric/soc_mean, 0-5 cm mask)",float,fraction (0-1),raw+processed,Share of cropland with valid SoilGrids data (depth: n/a; Assumes all 32 SoilGrids bands share the same valid-data mask as SOC 0-5 cm)
+low_crop_flag,Derived in build_final_dataset.py,str/int,boolean,raw+processed,True when cropland_fraction < 0.05 (26 woredas) (depth: n/a; Flag for unreliable cropland-weighted soil/topo averages; test model sensitivity with/without these rows)
+small_area_flag,Derived in build_final_dataset.py,str/int,boolean,raw+processed,True when area_km2 < 15 (11 urban/town woredas) (depth: n/a; Flag where 250 m SoilGrids pixels are coarse relative to woreda polygon; test model sensitivity with/without these rows)
+topo_scale_m,GEE script v3.0,float,m,raw+processed,Nominal export scale for topography (30 m) (depth: n/a; Constant provenance column)
+soil_scale_m,GEE script v3.0,float,m,raw+processed,Nominal export scale for SoilGrids (250 m) (depth: n/a; Constant provenance column)
+isda_p_0_20cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/phosphorus_extractable),float,ppm (mg/kg),raw+processed,Extractable phosphorus; exp(stored/10) - 1; empty if no cropland (depth: 0-20cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_p_20_50cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/phosphorus_extractable),float,ppm (mg/kg),raw+processed,Extractable phosphorus; exp(stored/10) - 1; empty if no cropland (depth: 20-50cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_k_0_20cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/potassium_extractable),float,ppm (mg/kg),raw+processed,Extractable potassium; exp(stored/10) - 1; empty if no cropland (depth: 0-20cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_k_20_50cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/potassium_extractable),float,ppm (mg/kg),raw+processed,Extractable potassium; exp(stored/10) - 1; empty if no cropland (depth: 20-50cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_zn_0_20cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/zinc_extractable),float,ppm (mg/kg),raw+processed,Extractable zinc; exp(stored/10) - 1; empty if no cropland (depth: 0-20cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_zn_20_50cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/zinc_extractable),float,ppm (mg/kg),raw+processed,Extractable zinc; exp(stored/10) - 1; empty if no cropland (depth: 20-50cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_s_0_20cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/sulphur_extractable),float,ppm (mg/kg),raw+processed,Extractable sulphur; exp(stored/10) - 1; empty if no cropland (depth: 0-20cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_s_20_50cm_ppm,iSDAsoil 30 m (ISDASOIL/Africa/v1/sulphur_extractable),float,ppm (mg/kg),raw+processed,Extractable sulphur; exp(stored/10) - 1; empty if no cropland (depth: 20-50cm; Kept separate from SoilGrids; also available in soil_topography_isda_woreda_static.csv)
+isda_valid_fraction,iSDAsoil 30 m (ISDASOIL/Africa/v1),float,fraction (0-1),raw+processed,Share of cropland with valid iSDA data (0-20 cm layer) (depth: n/a; Min observed in Oromia is 0.9938)
+isda_source,GEE script v2.0 (2026-11-28),float,text,raw+processed,Constant provenance column (depth: n/a; Exported by v2.0 script)
+isda_weighting,GEE script v2.0 (2026-11-28),float,text,raw+processed,Constant provenance column (depth: n/a; Exported by v2.0 script)
+chirps_total_mm,chirps,float,mm/month,processed,Total monthly precipitation from CHIRPS Daily v2.0
+chirps_mean_mm_day,chirps,float,mm/day,processed,Mean daily precipitation from CHIRPS Daily v2.0
+chirps_rainy_days,chirps,float,days,processed,Woreda-mean rainy days (>= 1 mm/day)
+chirps_max_daily_mm,chirps,float,mm/day,processed,Maximum daily precipitation in month
+chirps_sd_daily_mm,chirps,float,mm/day,processed,Population SD of daily precipitation in month
+chirps_max5day_mm,chirps,float,mm,processed,Maximum 5-day rolling precipitation ending in month
+chirps_max_dry_spell_days,chirps,float,days,processed,Longest consecutive dry days (<1 mm/day) cut at month boundary
+era5_pev_extreme_flag,era5_qc,int,flag (0/1),processed,1 if era5_pev_mm > 400 mm else 0
+era5_precip_extreme_flag,era5_qc,int,flag (0/1),processed,1 if era5_precip_mm > 1000 mm else 0
+landsat_n_images_total,landsat,int,count,processed,Total Landsat 8+9 scenes intersecting woreda in month
+landsat_n_images_l9,landsat,int,count,processed,Landsat 9 scenes intersecting woreda in month
+landsat_ndvi_mean,landsat,float,index (-1..1),processed,Woreda mean of monthly pixel-median cropland NDVI (NaN where valid_pixel_fraction==0)
+landsat_ndvi_median,landsat,float,index (-1..1),processed,Woreda median of monthly pixel-median cropland NDVI
+landsat_ndvi_max_mean,landsat,float,index (-1..1),processed,Woreda mean of monthly pixel-max cropland NDVI
+landsat_evi_mean,landsat,float,index,processed,Woreda mean of monthly pixel-median cropland EVI
+landsat_evi_median,landsat,float,index,processed,Woreda median of monthly pixel-median cropland EVI
+landsat_ndmi_mean,landsat,float,index (-1..1),processed,Woreda mean of monthly pixel-median cropland NDMI
+landsat_valid_pixel_fraction,landsat,float,fraction (0..1),processed,Fraction of cropland pixels with >= 1 clear observation
+landsat_mean_valid_obs_per_pixel,landsat,float,count,processed,Mean clear observations per cropland pixel
+landsat_valid_flag,landsat_qc,int,flag (0/1),processed,1 if landsat_valid_pixel_fraction > 0 else 0
+landsat_low_coverage_flag,landsat_qc,int,flag (0/1),processed,1 if landsat_valid_pixel_fraction < 0.25 else 0
+tc_diurnal_temp_range_c,engineered_monthly,float,degC,processed,TerraClimate diurnal temperature range (tc_tmmx_c - tc_tmmn_c)
+era5_diurnal_temp_range_c,engineered_monthly,float,degC,processed,ERA5-Land diurnal temperature range (era5_t2m_max_c - era5_t2m_min_c)
+chirps_rain_intensity_mm_day,engineered_monthly,float,mm/rainy_day,processed,chirps_total_mm / chirps_rainy_days when rainy_days >= 0.5 else NaN
+chirps_monthly_anomaly_mm,engineered_monthly,float,mm,processed,Departure from 2015-2024 woreda calendar-month mean rainfall
+chirps_monthly_z_anomaly,engineered_monthly,float,z-score,processed,Standardized departure from 2015-2024 woreda calendar-month rainfall
+landsat_l9_active_flag,engineered_monthly,int,flag (0/1),processed,1 if landsat_n_images_l9 > 0 else 0
+landsat_ndvi_spread,engineered_monthly,float,index,processed,landsat_ndvi_max_mean - landsat_ndvi_mean
+soc_0_30cm_gkg,engineered_static,float,g/kg,processed,Thickness-weighted 0-30 cm SoilGrids SOC
+phh2o_0_30cm_ph,engineered_static,float,pH,processed,Thickness-weighted 0-30 cm SoilGrids pH (H2O)
+clay_0_30cm_pct,engineered_static,float,%,processed,Thickness-weighted 0-30 cm SoilGrids clay
+sand_0_30cm_pct,engineered_static,float,%,processed,Thickness-weighted 0-30 cm SoilGrids sand
+silt_0_30cm_pct,engineered_static,float,%,processed,Thickness-weighted 0-30 cm SoilGrids silt
+nitrogen_0_30cm_gkg,engineered_static,float,g/kg,processed,Thickness-weighted 0-30 cm corrected SoilGrids total nitrogen
+cec_0_30cm_cmolckg,engineered_static,float,cmol(c)/kg,processed,Thickness-weighted 0-30 cm SoilGrids CEC
+bdod_0_30cm_kgdm3,engineered_static,float,kg/dm3,processed,Thickness-weighted 0-30 cm SoilGrids bulk density
+cn_ratio_0_30cm,engineered_static,float,ratio,processed,soc_0_30cm_gkg / nitrogen_0_30cm_gkg

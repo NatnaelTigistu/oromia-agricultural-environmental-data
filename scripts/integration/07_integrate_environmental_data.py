@@ -47,9 +47,6 @@ def main():
     monthly = admin_cols.merge(monthly, on="adm3_pcode", how="right", validate="one_to_many")
     monthly = monthly.sort_values(["adm3_pcode", "year", "month"]).reset_index(drop=True)
     assert len(monthly) == 41880
-    monthly.to_csv(MONTHLY_DIR / "oromia_environmental_monthly.csv", index=False)
-    print(f"Dataset A (oromia_environmental_monthly.csv): {monthly.shape}")
-
     # Dataset B: Static Soil & Topography
     static = soil.merge(eng_s, on="adm3_pcode", how="inner", validate="one_to_one")
     static = static.sort_values("adm3_pcode").reset_index(drop=True)
@@ -57,12 +54,18 @@ def main():
     static.to_csv(STATIC_DIR / "oromia_soil_topography_static.csv", index=False)
     print(f"Dataset B (oromia_soil_topography_static.csv): {static.shape}")
 
-    # Dataset C: Integrated Environmental Panel (Monthly + Static)
+    # Canonical Master Environmental Dataset (Monthly + Static, 137 columns)
     static_join_cols = [c for c in static.columns if c not in ["adm3_name", "adm2_name", "adm2_pcode", "adm1_name", "adm1_pcode"]]
-    integrated = monthly.merge(static[static_join_cols], on="adm3_pcode", how="left", validate="many_to_one")
-    assert len(integrated) == 41880
-    integrated.to_csv(INTEGRATED_DIR / "oromia_environmental_integrated.csv", index=False)
-    print(f"Dataset C (oromia_environmental_integrated.csv): {integrated.shape}")
+    canonical = monthly.merge(static[static_join_cols], on="adm3_pcode", how="left", validate="many_to_one")
+    assert len(canonical) == 41880
+    canonical.to_csv(MONTHLY_DIR / "oromia_environmental_monthly.csv", index=False)
+    print(f"Canonical Master Dataset (oromia_environmental_monthly.csv): {canonical.shape}")
+
+    # Remove redundant competing CSV
+    old_integrated = INTEGRATED_DIR / "oromia_environmental_integrated.csv"
+    if old_integrated.exists():
+        old_integrated.unlink()
+        print("Removed redundant data/processed/integrated/oromia_environmental_integrated.csv")
 
 
 if __name__ == "__main__":

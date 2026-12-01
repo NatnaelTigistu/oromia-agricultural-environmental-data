@@ -53,6 +53,16 @@ def main():
         m["chirps_total_mm"] / m["chirps_rainy_days"],
         np.nan,
     )
+    m["chirps_rain_intensity_status"] = np.select(
+        [
+            m["chirps_rainy_days"].isna() | m["chirps_total_mm"].isna(),
+            m["chirps_rainy_days"] == 0,
+            (m["chirps_rainy_days"] > 0) & (m["chirps_rainy_days"] < 0.5),
+            m["chirps_rainy_days"] >= 0.5,
+        ],
+        ["missing_source_data", "no_rainy_days", "trace_rainfall", "valid"],
+        default="missing_source_data",
+    )
 
     # 2015-2024 climatological monthly rainfall anomaly per woreda-month
     clim_stats = m.groupby(["adm3_pcode", "month"])["chirps_total_mm"].agg(
@@ -66,15 +76,28 @@ def main():
         np.nan,
     )
 
-    # Landsat derived indicators
+    # Landsat derived indicators & explicit observation status
     m["landsat_l9_active_flag"] = m["landsat_n_images_l9"] > 0
     m["landsat_ndvi_spread"] = m["landsat_ndvi_max_mean"] - m["landsat_ndvi_mean"]
+    vpf = landsat.set_index(["adm3_pcode", "year", "month"])["landsat_valid_pixel_fraction"]
+    m = m.merge(vpf.reset_index().rename(columns={"landsat_valid_pixel_fraction": "_vpf"}), on=["adm3_pcode", "year", "month"], how="left")
+    m["landsat_obs_status"] = np.select(
+        [
+            m["_vpf"].isna(),
+            m["_vpf"] == 0.0,
+            (m["_vpf"] > 0.0) & (m["_vpf"] < 0.25),
+            m["_vpf"] >= 0.25,
+        ],
+        ["missing_source_data", "cloud_masked_unavailable", "valid_low_coverage", "valid_adequate"],
+        default="missing_source_data",
+    )
 
     derived_monthly_cols = [
         "adm3_pcode", "year", "month",
         "tc_diurnal_temp_range_c", "era5_diurnal_temp_range_c",
-        "chirps_rain_intensity_mm_day", "chirps_monthly_anomaly_mm", "chirps_monthly_z_anomaly",
-        "landsat_l9_active_flag", "landsat_ndvi_spread",
+        "chirps_rain_intensity_mm_day", "chirps_rain_intensity_status",
+        "chirps_monthly_anomaly_mm", "chirps_monthly_z_anomaly",
+        "landsat_l9_active_flag", "landsat_ndvi_spread", "landsat_obs_status",
     ]
     m[derived_monthly_cols].to_csv(INTER_DIR / "engineered_monthly_features.csv", index=False)
 

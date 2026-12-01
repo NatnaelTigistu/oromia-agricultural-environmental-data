@@ -1,0 +1,11 @@
+column_name,data_type,required,example_placeholder,description
+adm3_pcode,string,if_woreda_level,ET040801,"OCHA/HDX Admin 3 (Woreda) P-code matching eth_admin3 v04; use adm2_pcode if CSA data is Zone-level"
+adm2_pcode,string,yes,ET0408,"OCHA/HDX Admin 2 (Zone) P-code (22 zones in Oromia)"
+adm3_name,string,recommended,Arsi Robe,"Original CSA woreda name for boundary reconciliation audit"
+adm2_name,string,recommended,Arsi,"Original CSA zone name"
+production_year,integer,yes,2020,"Gregorian harvest/production year (convert Ethiopian Calendar year e.g. 2012/13 EC explicitly before joining)"
+season,string,yes,Meher,"Agricultural season: Meher (main Kiremt) or Belg (short rains)"
+crop,string,yes,Maize,"Target crop: Maize, Wheat, or Teff"
+area_ha,float,optional,12500.5,"Cultivated/harvested area in hectares (for weighting or QC, NOT as a yield predictor if leaked)"
+production_qt,float,optional,437517.5,"Total production in quintals (100 kg); yield = production / area"
+yield_qt_ha,float,yes,35.0,"Target variable: crop yield in quintals per hectare (1 qt/ha = 100 kg/ha = 0.1 t/ha)"

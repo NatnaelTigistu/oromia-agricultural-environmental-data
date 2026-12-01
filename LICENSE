@@ -1,0 +1,39 @@
+MIT License (for Original Code and Documentation)
+
+Copyright (c) 2026 Natnael Tigistu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-Party Data Notice
+-------------------------------------------------------------------------------
+The MIT License above applies ONLY to the original scripts, documentation, and
+metadata authored in this repository. Third-party environmental datasets stored
+in `data/raw/` remain subject to their respective upstream licenses and
+attribution requirements:
+
+- CHIRPS Daily v2.0 (UCSB CHG): Public Domain (attribution requested: Funk et al., 2015)
+- TerraClimate (Univ. of Idaho): CC0 1.0 / Public Domain (Abatzoglou et al., 2018)
+- ERA5-Land Monthly Aggregated (ECMWF / C3S): Copernicus Products License (attribution required)
+- USGS Landsat 8/9 C2 L2 (USGS/NASA): Public Domain (USGS data policy)
+- Copernicus DEM GLO-30 (ESA / Copernicus): Copernicus DEM Licence (attribution required)
+- ESA WorldCover v200 (ESA): CC BY 4.0 (Zanaga et al., 2022)
+- SoilGrids 250 m v2.0 (ISRIC): CC BY 4.0 (Poggio et al., 2021)
+- iSDAsoil 30 m (iSDA): CC BY 4.0 (Miller et al., 2021; Hengl et al., 2021)
+- Ethiopia Admin Boundaries COD-AB v04 (OCHA / HDX): CC BY-IGO
